@@ -1,0 +1,87 @@
+<group name="mail_proxy_phishing,">
+  <rule id="100100" level="8">
+    <decoded_as>json</decoded_as>
+    <field name="lab_source">^mail_proxy_lab$</field>
+    <field name="event_type">^email$</field>
+    <field name="detection_method">^blacklist$</field>
+    <field name="is_suspicious">^yes$</field>
+    <description>Phishing Email Detected - Blacklisted URL</description>
+  </rule>
+  <rule id="100101" level="6">
+    <decoded_as>json</decoded_as>
+    <field name="lab_source">^mail_proxy_lab$</field>
+    <field name="event_type">^email$</field>
+    <field name="detection_method">^heuristic$</field>
+    <field name="is_suspicious">^yes$</field>
+    <description>Suspicious Email Detected - URL Heuristic Match</description>
+  </rule>
+  <rule id="100110" level="12">
+    <decoded_as>json</decoded_as>
+    <field name="lab_source">^mail_proxy_lab$</field>
+    <field name="event_type">^proxy$</field>
+    <field name="detection_method">^blacklist$</field>
+    <field name="is_suspicious">^yes$</field>
+    <field name="match_type">^full_url$</field>
+    <field name="access_status">^allowed$</field>
+    <description>Phishing URL Access Detected - Blacklist Match</description>
+  </rule>
+  <rule id="100111" level="8">
+    <decoded_as>json</decoded_as>
+    <field name="lab_source">^mail_proxy_lab$</field>
+    <field name="event_type">^proxy$</field>
+    <field name="detection_method">^blacklist$</field>
+    <field name="is_suspicious">^yes$</field>
+    <field name="match_type">^hostname$</field>
+    <field name="access_status">^allowed$</field>
+    <description>Suspicious Domain Access Detected - Blacklist Match</description>
+  </rule>
+  <rule id="100112" level="6">
+    <decoded_as>json</decoded_as>
+    <field name="lab_source">^mail_proxy_lab$</field>
+    <field name="event_type">^proxy$</field>
+    <field name="detection_method">^heuristic$</field>
+    <field name="is_suspicious">^yes$</field>
+    <field name="access_status">^allowed$</field>
+    <description>Suspicious URL Access Detected - Heuristic Match</description>
+  </rule>
+  <rule id="100120" level="12">
+    <decoded_as>json</decoded_as>
+    <field name="lab_source">^mail_proxy_lab$</field>
+    <field name="event_type">^correlation$</field>
+    <field name="detection_method">^blacklist$</field>
+    <field name="is_suspicious">^yes$</field>
+    <field name="match_type">^full_url$</field>
+    <field name="correlation_status">^matched$</field>
+    <description>Phishing URL Access After Email Delivery - Blacklist Match</description>
+  </rule>
+  <rule id="100121" level="10">
+    <decoded_as>json</decoded_as>
+    <field name="lab_source">^mail_proxy_lab$</field>
+    <field name="event_type">^correlation$</field>
+    <field name="detection_method">^blacklist$</field>
+    <field name="is_suspicious">^yes$</field>
+    <field name="match_type">^hostname$</field>
+    <field name="correlation_status">^matched$</field>
+    <description>Phishing Domain Access After Email Delivery - Blacklist Match</description>
+  </rule>
+  <rule id="100122" level="8">
+    <decoded_as>json</decoded_as>
+    <field name="lab_source">^mail_proxy_lab$</field>
+    <field name="event_type">^correlation$</field>
+    <field name="detection_method">^heuristic$</field>
+    <field name="is_suspicious">^yes$</field>
+    <field name="match_type">^full_url$</field>
+    <field name="correlation_status">^matched$</field>
+    <description>Suspicious URL Access After Email Delivery - Heuristic Match</description>
+  </rule>
+  <rule id="100123" level="7">
+    <decoded_as>json</decoded_as>
+    <field name="lab_source">^mail_proxy_lab$</field>
+    <field name="event_type">^correlation$</field>
+    <field name="detection_method">^heuristic$</field>
+    <field name="is_suspicious">^yes$</field>
+    <field name="match_type">^hostname$</field>
+    <field name="correlation_status">^matched$</field>
+    <description>Suspicious Domain Access After Email Delivery - Heuristic Match</description>
+  </rule>
+</group>

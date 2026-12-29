@@ -1,0 +1,9 @@
+{
+  "mail_root": "/var/vmail",
+  "maildir": "",
+  "squid": "/var/log/squid/access.log",
+  "output": "/var/log/mail-proxy.json",
+  "window": 600,
+  "database": "/var/lib/mail-proxy/correlation.db",
+  "poll_seconds": 0.5
+}

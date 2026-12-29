@@ -1,0 +1,8 @@
+[Unit]
+Description=Loopback lab responder
+[Service]
+DynamicUser=yes
+ExecStart=/usr/bin/python3 /opt/mail-proxy/sink.py
+NoNewPrivileges=yes
+IPAddressDeny=any
+IPAddressAllow=localhost

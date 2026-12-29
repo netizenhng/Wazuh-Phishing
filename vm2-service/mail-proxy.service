@@ -1,0 +1,16 @@
+[Unit]
+Description=Continuous Maildir and Squid monitor
+After=squid.service
+[Service]
+ExecStart=/usr/bin/python3 -B /opt/mail-proxy/detector.py
+Restart=on-failure
+RestartSec=3
+StateDirectory=mail-proxy
+StateDirectoryMode=0700
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/mail-proxy /var/log/mail-proxy.json
+RestrictAddressFamilies=AF_UNIX
+[Install]
+WantedBy=multi-user.target
